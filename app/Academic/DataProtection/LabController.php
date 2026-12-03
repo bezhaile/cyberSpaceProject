@@ -69,7 +69,7 @@ final class LabController
                 'record' => $recordNumber,
                 'fields' => $fields,
                 'full' => $masking->preview($field, $value, false),
-                'partial' => $privileged ? $masking->preview($field, $value, true) : null,
+                'partial' => $masking->preview($field, $value, true),
                 'original' => $privileged ? $value : null,
             ];
         }
@@ -107,7 +107,7 @@ final class LabController
         };
         foreach ($customers as &$customer) {
             foreach (array_keys($fields) as $column) {
-                $customer[$column] = $masking->preview($column, $customer[$column], $privileged);
+                $customer[$column] = $masking->preview($column, $customer[$column], $mode === 'masking' || $privileged);
             }
         }
         unset($customer);

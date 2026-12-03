@@ -128,7 +128,7 @@ const maskingNote = computed(() => {
         case 'phone':
             return 'Keeps formatting and the last four digits.';
         case 'full_name':
-            return 'Keeps the initials and synthetic record number.';
+            return 'Keeps the first letter of each name word and masks the remaining letters.';
         default:
             return 'Keeps the last four characters for account confirmation.';
     }
@@ -273,7 +273,7 @@ const instructions = computed(() => {
                 'Choose a sample customer and a field, then select Compare masks.',
                 props.privileged
                     ? 'Compare the original, full mask, and partial mask. Point out which characters the partial mask preserves.'
-                    : 'Check the full mask and see how it conceals the value while keeping its length.',
+                    : 'Compare the attribute-based mask with the full mask and see which characters each rule preserves.',
                 'Open Masked customer records to see the rules applied across the customer list.',
             ];
     }
@@ -508,7 +508,7 @@ watch([obfuscationInput, obfuscationMethod], () => {
                         <p
                             class="text-xs font-medium tracking-wide text-muted-foreground uppercase"
                         >
-                            Full mask · Viewer
+                            Full mask
                         </p>
                         <p class="mt-2 font-mono text-sm break-all">
                             {{ maskingFull }}
@@ -519,13 +519,13 @@ watch([obfuscationInput, obfuscationMethod], () => {
                     </div>
 
                     <div
-                        v-if="privileged && maskingPartial"
+                        v-if="maskingPartial"
                         class="rounded-lg border bg-muted/40 p-4"
                     >
                         <p
                             class="text-xs font-medium tracking-wide text-muted-foreground uppercase"
                         >
-                            Partial mask · Instructor
+                            Attribute-based mask
                         </p>
                         <p class="mt-2 font-mono text-sm break-all">
                             {{ maskingPartial }}
