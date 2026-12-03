@@ -6,12 +6,12 @@ Use this guide if the tools below are not already installed. When you finish, co
 
 ## What you need
 
-| Tool | Version | Notes |
-| --- | --- | --- |
-| PHP | 8.3 or newer (8.5 tested) | `pdo_sqlite` and the extensions listed below must be enabled |
-| Composer | 2.x | PHP dependency manager |
-| Node.js | 22.18+ or 24.11+ | npm is installed with Node.js; the build tool rejects older versions |
-| Git | any recent version | Optional. Only needed to clone; a ZIP download works too |
+| Tool     | Version                   | Notes                                                                |
+| -------- | ------------------------- | -------------------------------------------------------------------- |
+| PHP      | 8.3 or newer (8.5 tested) | `pdo_sqlite` and the extensions listed below must be enabled         |
+| Composer | 2.x                       | PHP dependency manager                                               |
+| Node.js  | 22.18+ or 24.11+          | npm is installed with Node.js; the build tool rejects older versions |
+| Git      | any recent version        | Optional. Only needed to clone; a ZIP download works too             |
 
 ## Recommended: Laravel Herd
 
@@ -120,21 +120,21 @@ Run `php --ini` if you need to confirm which `php.ini` file PHP is reading.
 
 ## Troubleshooting
 
-| Problem | Fix |
-| --- | --- |
-| `php` is not recognized | `C:\php` is missing from `Path`. Add it, then open a new PowerShell window. |
-| `composer` is not recognized | Re-run Composer-Setup.exe. If you installed `composer.phar` manually, create the `composer.bat` file shown above. |
-| `node` or `npm` is not recognized | Re-run the Node.js installer and open a new PowerShell window. |
-| `could not find driver` when running `php artisan` | Enable `pdo_sqlite` in `php.ini`, save, and open a new PowerShell window. |
-| `Class "SQLite3" not found` | Enable `sqlite3` in `php.ini`. |
-| Composer reports `ext-zip` or `ext-openssl` missing | Enable `zip` and `openssl` in `php.ini`. |
-| `npm run build` reports `Unsupported engine` or `vite-plus` errors | Your Node.js version is too old. Install Node.js 24.11+ (or 22.18+) and run `npm ci` again. |
-| `vp` or `vite` is not recognized | Run `npm ci` in the project folder before `npm run build`. |
-| `No application encryption key has been specified` | Run `php artisan key:generate` in the project folder. |
-| `Unable to locate file in Vite manifest` | Run `npm run build` in the project folder. |
-| `php` exits immediately or reports a missing `VCRUNTIME140.dll` | Install the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), then open a new PowerShell window. |
-| Composer reports that `zip` and `unzip`/`7z` are missing | Enable `zip` in `php.ini`, or install [7-Zip](https://7-zip.org/) and make sure `7z` is on your `Path`. |
-| File lock or permission errors while installing | Pause OneDrive sync or move the project outside OneDrive, then retry. |
+| Problem                                                            | Fix                                                                                                                                          |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `php` is not recognized                                            | `C:\php` is missing from `Path`. Add it, then open a new PowerShell window.                                                                  |
+| `composer` is not recognized                                       | Re-run Composer-Setup.exe. If you installed `composer.phar` manually, create the `composer.bat` file shown above.                            |
+| `node` or `npm` is not recognized                                  | Re-run the Node.js installer and open a new PowerShell window.                                                                               |
+| `could not find driver` when running `php artisan`                 | Enable `pdo_sqlite` in `php.ini`, save, and open a new PowerShell window.                                                                    |
+| `Class "SQLite3" not found`                                        | Enable `sqlite3` in `php.ini`.                                                                                                               |
+| Composer reports `ext-zip` or `ext-openssl` missing                | Enable `zip` and `openssl` in `php.ini`.                                                                                                     |
+| `npm run build` reports `Unsupported engine` or `vite-plus` errors | Your Node.js version is too old. Install Node.js 24.11+ (or 22.18+) and run `npm ci` again.                                                  |
+| `vp` or `vite` is not recognized                                   | Run `npm ci` in the project folder before `npm run build`.                                                                                   |
+| `No application encryption key has been specified`                 | Run `php artisan key:generate` in the project folder.                                                                                        |
+| `Unable to locate file in Vite manifest`                           | Run `npm run build` in the project folder.                                                                                                   |
+| `php` exits immediately or reports a missing `VCRUNTIME140.dll`    | Install the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), then open a new PowerShell window. |
+| Composer reports that `zip` and `unzip`/`7z` are missing           | Enable `zip` in `php.ini`, or install [7-Zip](https://7-zip.org/) and make sure `7z` is on your `Path`.                                      |
+| File lock or permission errors while installing                    | Pause OneDrive sync or move the project outside OneDrive, then retry.                                                                        |
 
 ## Next step
 
