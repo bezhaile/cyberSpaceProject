@@ -25,7 +25,7 @@ npm ci
 php artisan academic:data-protection-seed
 ```
 
-`npm ci` installs the frontend dependencies. You do not need to run `npm run build` when you use `composer run dev`.
+`npm ci` installs the frontend dependencies used by the Vite dev server.
 
 The migrations create the Laravel user and session tables. The lab seed command creates the fictional dataset in `storage/app/private/academic-data-protection.sqlite`. Both SQLite files are ignored by Git.
 
@@ -39,24 +39,17 @@ php artisan academic:data-protection-instructor
 
 It creates `instructor@cyberspace.test` and prints a randomly generated password once. Save it somewhere private. Running the command again preserves the existing account and password.
 
-Start the app with one of these options. Use one option at a time; both serve the app at `http://127.0.0.1:8000`. Keep the terminal open while you use the lab.
-
-**Option A: development server (recommended)**
+Start the PHP server, queue listener, and Vite dev server together:
 
 ```powershell
 composer run dev
 ```
 
-This starts the PHP server, the queue listener, and the Vite dev server together. You do not need to run `npm run build` first. Press `Ctrl+C` to stop it.
+Keep this terminal open. The command prints the local URL when the server is ready; it normally uses `http://127.0.0.1:8000`. You do not need to run `npm run build` for local development. Press `Ctrl+C` in that terminal to stop the app.
 
-**Option B: built assets**
+If another process already uses port 8000, use the `http://127.0.0.1:...` URL printed by `composer run dev`.
 
-```powershell
-npm run build
-php artisan serve
-```
-
-After the app starts, open [the Data Protection Lab](http://127.0.0.1:8000/academic/data-protection). The app redirects you to its regular login page.
+Open [the Data Protection Lab](http://127.0.0.1:8000/academic/data-protection). The app redirects you to its regular login page.
 
 Sign in using the instructor email and generated password. The app returns you to the lab. Use the **Tokenization** workbench to resolve a token back to its fictional account identifier.
 
