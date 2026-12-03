@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
+use Inertia\Testing\AssertableInertia as Assert;
 use PDO;
 use Tests\TestCase;
 
@@ -92,14 +93,43 @@ final class AcademicDataProtectionTest extends TestCase
 
             $path = '/academic/data-protection';
             $this->actingAs(User::factory()->create());
-            $this->get($path)->assertOk()->assertSee('50 fictional customers')
-                ->assertDontSee('LAB-ACCOUNT-0001');
-            $this->get($path.'?technique=anonymization')->assertOk()
-                ->assertDontSee('customer1@example.invalid')->assertDontSee($token);
+
+            $response = $this->get($path)->assertOk();
+            $response->assertInertia(fn (Assert $page) => $page
+                ->component('Academic/DataProtection')
+                ->where('mode', 'masking')
+                ->where('privileged', false)
+                ->where('customerCount', 50)
+                ->where('transactionCount', 100)
+                ->has('customers', 50)
+                ->has('transactions', 0)
+                ->where('maskingPreview.original', null)
+                ->where('maskingPreview.partial', null)
+                ->where('maskingPreview.full', '****************'));
+            $response->assertDontSee('LAB-ACCOUNT-0001');
+
+            $response = $this->get($path.'?technique=anonymization')->assertOk();
+            $response->assertInertia(fn (Assert $page) => $page
+                ->where('mode', 'anonymization')
+                ->where('privileged', false)
+                ->where('customerCount', 50)
+                ->where('transactionCount', 100)
+                ->has('customers', 0)
+                ->has('transactions', 0)
+                ->where('anonymizationPreview.source', null));
+            $response->assertDontSee('customer1@example.invalid');
+            $response->assertDontSee($token);
+
             $this->get($path.'?technique=obfuscation')->assertOk()->assertSee('Qrzb Phfgbzre 1');
+
             $resolution = $path.'?technique=tokenization&resolve='.$token;
             $this->get($resolution)->assertForbidden()->assertDontSee('LAB-ACCOUNT-0001');
-            $this->actingAs(User::factory()->create(['is_lab_instructor' => true]))->get($resolution)->assertOk()->assertSee('LAB-ACCOUNT-0001');
+
+            $response = $this->actingAs(User::factory()->create(['is_lab_instructor' => true]))->get($resolution)->assertOk();
+            $response->assertInertia(fn (Assert $page) => $page
+                ->where('mode', 'tokenization')
+                ->where('privileged', true)
+                ->where('tokenizationPreview.resolved', 'LAB-ACCOUNT-0001'));
         } finally {
             $this->app->useStoragePath($originalStorage);
             File::deleteDirectory($storage);

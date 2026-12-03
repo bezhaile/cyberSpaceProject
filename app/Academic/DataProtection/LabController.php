@@ -3,6 +3,7 @@
 namespace App\Academic\DataProtection;
 
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 
 final class LabController
@@ -105,7 +106,7 @@ final class LabController
             'obfuscation' => ['Input (fictional name)' => $customers[0]['full_name'], 'ROT13 output' => $obfuscation->apply($customers[0]['full_name'])],
         };
         foreach ($customers as &$customer) {
-            foreach ($mode === 'masking' ? array_keys($fields) : ['account'] as $column) {
+            foreach (array_keys($fields) as $column) {
                 $customer[$column] = $masking->preview($column, $customer[$column], $privileged);
             }
         }
@@ -130,16 +131,18 @@ final class LabController
             ];
         }
 
-        return response()->view('academic.data-protection', [
+        return Inertia::render('Academic/DataProtection', [
             'mode' => $mode,
             'modes' => $modes,
             'comparison' => $comparison,
             'maskingPreview' => $maskingPreview,
-            'customers' => $customers,
-            'transactions' => $transactions,
+            'customers' => $mode === 'masking' ? $customers : [],
+            'transactions' => $mode === 'tokenization' ? $transactions : [],
             'anonymizationPreview' => $anonymizationPreview,
             'privileged' => $privileged,
             'tokenizationPreview' => $tokenizationPreview,
-        ], 200, $headers);
+            'customerCount' => count($customers),
+            'transactionCount' => count($transactions),
+        ])->toResponse($request)->withHeaders($headers);
     }
 }
