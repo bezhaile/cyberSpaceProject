@@ -45,6 +45,13 @@ final class AcademicDataProtectionTest extends TestCase
         $this->assertSame('******7890', $mask->apply('1234567890', true));
         $this->assertSame('****', $mask->apply('1234', true));
 
+        $this->assertSame('B*** H****', $mask->preview('full_name', 'Beza Haile', true));
+        $this->assertSame("É***** O'N***", $mask->preview('full_name', "Élodie O'Neil", true));
+        $this->assertSame('b***@example.com', $mask->preview('email', 'beza@example.com', true));
+        $this->assertSame('é***@example.com', $mask->preview('email', 'élodie@example.com', true));
+        $this->assertSame('****', $mask->apply('éabc', true));
+        $this->assertSame('', $mask->apply('', true));
+
         $obfuscation = new Obfuscation;
         $this->assertSame('Qrzb Phfgbzre 1', $obfuscation->apply('Demo Customer 1'));
         $this->assertSame('Demo Customer 1', $obfuscation->apply('Qrzb Phfgbzre 1'));
@@ -104,7 +111,11 @@ final class AcademicDataProtectionTest extends TestCase
                 ->has('customers', 50)
                 ->has('transactions', 0)
                 ->where('maskingPreview.original', null)
-                ->where('maskingPreview.partial', null)
+                ->where('maskingPreview.partial', '************0001')
+                ->where('customers.0.account', '************0001')
+                ->where('customers.0.email', 'c***@example.invalid')
+                ->where('customers.0.phone', '+*-***-***-0101')
+                ->where('customers.0.full_name', 'D*** C******* 1')
                 ->where('maskingPreview.full', '****************'));
             $response->assertDontSee('LAB-ACCOUNT-0001');
 

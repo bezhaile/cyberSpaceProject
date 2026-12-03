@@ -28,7 +28,12 @@ final class LabDataset
             $db->exec('CREATE TABLE IF NOT EXISTS token_vault (token TEXT PRIMARY KEY, account TEXT NOT NULL UNIQUE REFERENCES customers(account))');
             $db->exec('CREATE TABLE IF NOT EXISTS transactions (reference TEXT PRIMARY KEY, token TEXT NOT NULL REFERENCES token_vault(token), amount_cents INTEGER, currency TEXT, occurred_on TEXT, status TEXT)');
 
-            if ((int) $db->query('SELECT COUNT(*) FROM customers')->fetchColumn() === 0) {
+            $customerCount = $db->query('SELECT COUNT(*) FROM customers');
+            if ($customerCount === false) {
+                throw new \RuntimeException('Unable to count lab customers.');
+            }
+
+            if ((int) $customerCount->fetchColumn() === 0) {
                 $customer = $db->prepare('INSERT INTO customers VALUES (?, ?, ?, ?, ?)');
                 $transfer = $db->prepare('INSERT INTO transactions VALUES (?, ?, ?, ?, ?, ?)');
                 for ($id = 1; $id <= 50; $id++) {

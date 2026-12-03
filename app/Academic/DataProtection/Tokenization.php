@@ -20,6 +20,6 @@ final class Tokenization
         $query->execute([$token]);
         $account = $query->fetchColumn();
 
-        return $account === false ? null : $account;
+        return $account === false || $account === null ? null : (string) $account;
     }
 }
