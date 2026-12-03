@@ -28,7 +28,7 @@ final class CreateLabInstructor extends Command
             'password' => $password,
         ]);
         $instructor->is_lab_instructor = true;
-        $instructor->email_verified_at = now();
+        $instructor->email_verified_at = $instructor->freshTimestamp();
 
         try {
             $instructor->save();

@@ -45,8 +45,18 @@ final class LabController
 
         $db = $dataset->open();
         $db->exec('PRAGMA query_only = ON');
-        $transactions = $db->query('SELECT reference, token, amount_cents, currency, occurred_on, status FROM transactions ORDER BY reference')->fetchAll(\PDO::FETCH_ASSOC);
-        $customers = $db->query('SELECT full_name, email, phone, account FROM customers ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC);
+
+        $transactionsQuery = $db->query('SELECT reference, token, amount_cents, currency, occurred_on, status FROM transactions ORDER BY reference');
+        if ($transactionsQuery === false) {
+            throw new \RuntimeException('Unable to read lab transactions.');
+        }
+        $transactions = $transactionsQuery->fetchAll(\PDO::FETCH_ASSOC);
+
+        $customersQuery = $db->query('SELECT full_name, email, phone, account FROM customers ORDER BY id');
+        if ($customersQuery === false) {
+            throw new \RuntimeException('Unable to read lab customers.');
+        }
+        $customers = $customersQuery->fetchAll(\PDO::FETCH_ASSOC);
         $mode = $request->query('technique', 'masking');
         $modes = ['masking', 'obfuscation', 'anonymization', 'tokenization'];
         if (! in_array($mode, $modes, true)) {
@@ -131,7 +141,7 @@ final class LabController
             ];
         }
 
-        return Inertia::render('Academic/DataProtection', [
+        $response = Inertia::render('Academic/DataProtection', [
             'mode' => $mode,
             'modes' => $modes,
             'comparison' => $comparison,
@@ -143,6 +153,9 @@ final class LabController
             'tokenizationPreview' => $tokenizationPreview,
             'customerCount' => count($customers),
             'transactionCount' => count($transactions),
-        ])->toResponse($request)->withHeaders($headers);
+        ])->toResponse($request);
+        $response->headers->add($headers);
+
+        return $response;
     }
 }

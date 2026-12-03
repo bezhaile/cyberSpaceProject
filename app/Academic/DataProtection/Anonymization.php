@@ -4,17 +4,29 @@ namespace App\Academic\DataProtection;
 
 final class Anonymization
 {
+    /**
+     * @param  array<string, mixed>  $row
+     * @return array{month: string, currency: string, amount_band: string}
+     */
     public function generalize(array $row, int $bandWidth = 100): array
     {
-        $lower = intdiv($row['amount_cents'], $bandWidth * 100) * $bandWidth;
+        $amountCents = (int) $row['amount_cents'];
+        $occurredOn = (string) $row['occurred_on'];
+        $currency = (string) $row['currency'];
+
+        $lower = intdiv($amountCents, $bandWidth * 100) * $bandWidth;
 
         return [
-            'month' => substr($row['occurred_on'], 0, 7),
-            'currency' => $row['currency'],
+            'month' => substr($occurredOn, 0, 7),
+            'currency' => $currency,
             'amount_band' => $lower.'-'.($lower + $bandWidth - 1),
         ];
     }
 
+    /**
+     * @param  array<int, array<string, mixed>>  $rows
+     * @return list<array{month: string, currency: string, amount_band: string, count: int}>
+     */
     public function aggregate(array $rows, int $minimum = 5, int $bandWidth = 100): array
     {
         $groups = [];
